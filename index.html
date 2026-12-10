@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Bolão TGA 2026</title>
-<meta name="claude:search" content="Bolão do The Game Awards 2026. Lista as 30 categorias com os indicados, cada pessoa escolhe seus palpites, gera uma lista para compartilhar e depois compara com os vencedores para ver quem acertou mais. Visual de cédula de votação em tema escuro ou claro.">
+<meta name="claude:search" content="Bolão do The Game Awards 2026. Lista as 31 categorias com os indicados, cada pessoa escolhe seus palpites, gera uma lista para compartilhar e depois compara com os vencedores para ver quem acertou mais. Visual de cédula de votação em tema escuro ou claro.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
 <style>
@@ -75,7 +75,7 @@ label{display:block;font-weight:600;margin:0 0 6px}
 <textarea id="codes" placeholder="TGA26:..."></textarea></div>
 <div id="apv"></div>
 </div>
-<p class="hint" style="text-align:center">Indicados conforme anúncio oficial de 17/11/2026. Não inclui a categoria Voz dos Jogadores.</p>
+<p class="hint" style="text-align:center">Indicados conforme anúncio oficial de 17/11/2026. Voz dos Jogadores: os 5 finalistas da rodada final.</p>
 </main>
 <script>
 const RAW=`Jogo do Ano::007 First Light|CONTROL Resonant|Grand Theft Auto VI|The Legend of Zelda: Ocarina of Time|Phantom Blade Zero|Resident Evil Requiem
@@ -107,11 +107,12 @@ Criador de Conteúdo do Ano::CDawg|Cellbit|iShowSpeed|LilSimsie|OhnePixel
 Melhor Atleta de eSports::Chovy (Gen.G)|Donk (Team Spirit)|Erde (LOUD)|Yatoro (Team Spirit)|ZywOo (Team Vitality)
 Melhor Jogo de eSports::Counter-Strike 2|Dota 2|League of Legends|Mobile Legends: Bang Bang|VALORANT
 Melhor Time de eSports::Gen.G (League of Legends)|LOUD (VALORANT)|Team Falcons (Counter-Strike 2)|Team Falcons (Rocket League)|Team Spirit (Dota 2)|Team Vitality (Counter-Strike 2)
-Jogo Mais Aguardado::Fable|Final Fantasy VII Revelation|God of War Laufey|Resident Evil Veronica|The Witcher IV`;
+Jogo Mais Aguardado::Fable|Final Fantasy VII Revelation|God of War Laufey|Resident Evil Veronica|The Witcher IV
+Voz dos Jogadores::Grand Theft Auto VI|PRAGMATA|Resident Evil Requiem|The Legend of Zelda: Ocarina of Time|Wuthering Waves`;
 const C=RAW.split("\n").map(l=>{const [t,o]=l.split("::");return{t,o:o.split("|")}});
 const N=C.length;
 let S={name:"",p:Array(N).fill(null)};
-try{const s=JSON.parse(localStorage.getItem("tga26")||"null");if(s&&Array.isArray(s.p)&&s.p.length===N)S=s}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("tga26")||"null");if(s&&Array.isArray(s.p)&&s.p.length<=N){while(s.p.length<N)s.p.push(null);S=s}}catch(e){}
 const save=()=>{try{localStorage.setItem("tga26",JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -162,7 +163,7 @@ function parse(){
   players=[];
   $("codes").value.split(/\n/).forEach(l=>{
     const m=l.match(/TGA26:([A-Za-z0-9+\/=]+)/);if(!m)return;
-    try{const d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(d&&Array.isArray(d.p)&&d.p.length===N)players.push(d)}catch(x){}
+    try{const d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(d&&Array.isArray(d.p)&&d.p.length<=N){while(d.p.length<N)d.p.push(null);players.push(d)}}catch(x){}
   });
   drawAp();
 }
