@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Bolão TGA 2026</title>
+<meta name="claude:search" content="Bolão do The Game Awards 2026. Lista as 31 categorias com os indicados, cada pessoa escolhe seus palpites, gera uma lista para compartilhar e depois compara com os vencedores para ver quem acertou mais. Visual de cédula de votação em tema escuro ou claro.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef1f6;--card:#fff;--fg:#141a28;--mut:#5d667a;--bd:#d5dbe6;--ac:#8a5f00;--acbg:#fff3d1;--ok:#14794f;--okbg:#dcf5e9;--no:#a62a2a;--nobg:#fbe3e3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--card:#171f31;--fg:#eef1f8;--mut:#98a2bb;--bd:#2a3550;--ac:#e8b84a;--acbg:#3a2f12;--ok:#4cd096;--okbg:#12362a;--no:#ff8a8a;--nobg:#3d1b1f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1320;--card:#171f31;--fg:#eef1f8;--mut:#98a2bb;--bd:#2a3550;--ac:#e8b84a;--acbg:#3a2f12;--ok:#4cd096;--okbg:#12362a;--no:#ff8a8a;--nobg:#3d1b1f;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 110px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Sora,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:9;padding:12px 16px 0;border-bottom:1px solid var(--bd)}
+.in{max-width:680px;margin:0 auto}
+h1{font-size:22px;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+h1 span{color:var(--ac)}
+.tabs{display:flex;gap:4px}
+.tabs button{flex:1;padding:10px 4px;border:0;background:none;color:var(--mut);font:600 14px Sora,sans-serif;border-bottom:3px solid transparent;cursor:pointer}
+.tabs button.on{color:var(--fg);border-color:var(--ac)}
+main{padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:0 0 12px}
+h3{margin:0 0 10px;font-size:15px;font-weight:600}
+h3 small{color:var(--mut);font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:10px 12px;margin:0 0 6px;border:1px solid var(--bd);border-radius:8px;background:none;color:var(--fg);font:400 14px Sora,sans-serif;cursor:pointer}
+.opt:last-child{margin:0}
+.opt.on{border-color:var(--ac);background:var(--acbg);font-weight:600}
+.opt.on::before{content:"✓ ";color:var(--ac)}
+input[type=text],textarea,select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font:14px Sora,sans-serif}
+textarea{min-height:120px;resize:vertical}
+label{display:block;font-weight:600;margin:0 0 6px}
+.prog{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin:10px 0 0}
+.prog i{display:block;height:100%;background:var(--ac);width:0;transition:width .2s}
+.cnt{color:var(--mut);font-size:13px;margin:6px 0 14px}
+.btn{padding:10px 16px;border:0;border-radius:8px;background:var(--ac);color:#fff;font:600 14px Sora,sans-serif;cursor:pointer;margin:8px 8px 0 0}
+:root:not([data-theme="light"]) .btn{color:#1a1405}
+.btn.alt{background:none;color:var(--fg);border:1px solid var(--bd)}
+.hint{color:var(--mut);font-size:13px;margin:6px 0 12px}
+.chip{display:block;font-size:13px;padding:6px 10px;border-radius:6px;margin-top:6px;background:var(--bg)}
+.chip.ok{background:var(--okbg);color:var(--ok);font-weight:600}
+.chip.no{background:var(--nobg);color:var(--no)}
+.score{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--bd)}
+.score:last-child{border:0}
+.score b{font-size:20px;font-weight:800;color:var(--ac)}
+.score.top span{font-weight:800}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Bolão <span>TGA 2026</span></h1>
+<div class="tabs"><button class="on" data-t="v">Palpites</button><button data-t="l">Minha lista</button><button data-t="a">Apuração</button></div>
+</div></header>
+<main class="in">
+<div id="v">
+<div class="card"><label for="nm">Seu nome</label><input type="text" id="nm" placeholder="Ex.: Pedro" autocomplete="off">
+<div class="prog"><i id="bar"></i></div><div class="cnt" id="cnt"></div>
+<button class="btn alt" id="rst">Limpar palpites</button></div>
+<div id="cards"></div>
+</div>
+<div id="l" class="hide">
+<div class="card"><h3>Sua lista</h3><p class="hint" id="lh"></p>
+<textarea id="lt" readonly></textarea><button class="btn" data-c="lt">Copiar lista</button>
+<h3 style="margin-top:18px">Código para a apuração</h3>
+<p class="hint">Manda esse código pro seu amigo (e ele manda o dele). Na aba Apuração vocês colam os dois juntos.</p>
+<textarea id="ct" readonly style="min-height:80px"></textarea><button class="btn" data-c="ct">Copiar código</button></div>
+</div>
+<div id="a" class="hide">
+<div class="card"><h3>Códigos dos jogadores</h3><p class="hint">Cole um código por linha. Depois marque o vencedor real de cada categoria durante a cerimônia (10/12).</p>
+<textarea id="codes" placeholder="TGA26:..."></textarea></div>
+<div id="apv"></div>
+</div>
+<p class="hint" style="text-align:center">Indicados conforme anúncio oficial de 17/11/2026. Voz dos Jogadores: os 5 finalistas da rodada final.</p>
+</main>
+<script>
+const RAW=`Jogo do Ano::007 First Light|CONTROL Resonant|Grand Theft Auto VI|The Legend of Zelda: Ocarina of Time|Phantom Blade Zero|Resident Evil Requiem
+Melhor Direção::CONTROL Resonant|Grand Theft Auto VI|Phantom Blade Zero|PRAGMATA|Resident Evil Requiem
+Melhor Narrativa::007 First Light|The Blood of Dawnwalker|CONTROL Resonant|Grand Theft Auto VI|Resident Evil Requiem
+Melhor Direção de Arte::CONTROL Resonant|Grand Theft Auto VI|MOUSE: P.I. for Hire|The Legend of Zelda: Ocarina of Time|Phantom Blade Zero
+Melhor Trilha Sonora::Ace Combat 8: Wings of Theve|Grand Theft Auto VI|Mixtape|The Legend of Zelda: Ocarina of Time|Phantom Blade Zero
+Melhor Design de Áudio::Ace Combat 8: Wings of Theve|CONTROL Resonant|Grand Theft Auto VI|Resident Evil Requiem|Star Wars: Galactic Racer
+Melhor Atuação::Angela Sant’albo (Resident Evil Requiem)|Liam McIntyre (Marvel’s Wolverine)|Manni L. Perez (Grand Theft Auto VI)|Patrick Gibson (007 First Light)|Rahul Kohli (Saros)
+Inovação em Acessibilidade::Assassin’s Creed Black Flag Resynced|Forza Horizon 6|Gears of War: E-Day|Marvel’s Wolverine|Rhythm Heaven Groove
+Games for Impact::Big Walk|Cairn|Forever Ago|Life is Strange: Reunion|Lily’s World XD|Mixtape
+Melhor Jogo Contínuo::ARC Raiders|Final Fantasy XIV|Fortnite|No Man’s Sky|The Witcher 3: Wild Hunt
+Melhor Suporte à Comunidade::Crimson Desert|Helldivers II|No Man’s Sky|The Witcher 3: Wild Hunt|Warframe
+Melhor Jogo Indie::Big Walk|Cairn|Denshattack!|Mewgenics!|Mina the Hollower
+Melhor Indie de Estreia::Dressmaker|Esoteric Ebb|Orbitals|REPLACED|Silver Pines
+Melhor Jogo Mobile::Arknights: Endfield|Monster Hunter Outlanders|Neverness to Everness|Pokemon Champions|Where Winds Meet
+Melhor VR/AR::Forefront|Into the Radius 2|Little Nightmares VR: Altered Echoes|Teenage Mutant Ninja Turtles: Empire City|Thief VR: Legacy of Shadow
+Melhor Jogo de Ação::Ace Combat 8: Wings of Theve|Gears of War: E-Day|Onimusha: Way of the Sword|Phantom Blade Zero|Saros
+Melhor Ação/Aventura::007 First Light|CONTROL Resonant|Grand Theft Auto VI|PRAGMATA|Resident Evil Requiem|The Legend of Zelda: Ocarina of Time
+Melhor RPG::The Blood of Dawnwalker|Final Fantasy Resonance|Fire Emblem: Fortune’s Weave|Monster Hunter Stories 3: Twisted Reflection|Trails in the Sky 2nd Chapter
+Melhor Jogo de Luta::2XKO|Avatar Legends: The Fighting Game|Invincible VS|MARVEL Tokon: Fighting Souls|My Hero Academia: All’s Justice
+Melhor Jogo Família::Big Walk|LEGO Batman: Legacy of the Dark Knight|Nintendo Switch Sports Resort|Pokemon Pokopia|Yoshi and the Mysterious Book
+Melhor Simulação/Estratégia::Mewgenics!|Planet Zoo 2|Pokemon Pokopia|Slay the Spire 2|Star Wars Zero Company
+Melhor Esportes/Corrida::EA Sports FC 27|Forza Horizon 6|Nintendo Switch Sports Resort|Screamer|Star Wars: Galactic Racer
+Melhor Multiplayer::Big Walk|Call of Duty: Modern Warfare 4|Gears of War: E-Day|Marathon|Meccha Chameleon|Orbitals
+Melhor Adaptação::Cyberpunk: Edgerunners 2|Fallout (Temporada 2)|Mortal Kombat II|Resident Evil (filme)|The Super Mario Galaxy Movie
+Melhor Criação de Usuário::A Dream of Silence: Revamped (Baldur’s Gate III)|Create Aeronautics (Minecraft)|Nopixel V (GTA Online)|Star Wars Droid Tycoon (Fortnite)|TTK (Roblox)
+Criador de Conteúdo do Ano::CDawg|Cellbit|iShowSpeed|LilSimsie|OhnePixel
+Melhor Atleta de eSports::Chovy (Gen.G)|Donk (Team Spirit)|Erde (LOUD)|Yatoro (Team Spirit)|ZywOo (Team Vitality)
+Melhor Jogo de eSports::Counter-Strike 2|Dota 2|League of Legends|Mobile Legends: Bang Bang|VALORANT
+Melhor Time de eSports::Gen.G (League of Legends)|LOUD (VALORANT)|Team Falcons (Counter-Strike 2)|Team Falcons (Rocket League)|Team Spirit (Dota 2)|Team Vitality (Counter-Strike 2)
+Jogo Mais Aguardado::Fable|Final Fantasy VII Revelation|God of War Laufey|Resident Evil Veronica|The Witcher IV
+Voz dos Jogadores::Grand Theft Auto VI|PRAGMATA|Resident Evil Requiem|The Legend of Zelda: Ocarina of Time|Wuthering Waves`;
+const C=RAW.split("\n").map(l=>{const [t,o]=l.split("::");return{t,o:o.split("|")}});
+const N=C.length;
+let S={name:"",p:Array(N).fill(null)};
+try{const s=JSON.parse(localStorage.getItem("tga26")||"null");if(s&&Array.isArray(s.p)&&s.p.length<=N){while(s.p.length<N)s.p.push(null);S=s}}catch(e){}
+const save=()=>{try{localStorage.setItem("tga26",JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let W=Array(N).fill(null),players=[];
+
+function drawCards(){
+  $("cards").innerHTML=C.map((c,i)=>`<section class="card"><h3>${c.t} <small>${i+1}/${N}</small></h3>`+
+    c.o.map((o,j)=>`<button class="opt${S.p[i]===j?" on":""}" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join("")+`</section>`).join("");
+  $("nm").value=S.name;
+}
+function upd(){
+  const done=S.p.filter(x=>x!==null).length;
+  $("bar").style.width=(done/N*100)+"%";
+  $("cnt").textContent=done+" de "+N+" categorias votadas";
+  const nm=S.name.trim()||"Sem nome";
+  $("lt").value="Palpites de "+nm+" – TGA 2026\n\n"+C.map((c,i)=>(i+1)+". "+c.t+": "+(S.p[i]===null?"—":c.o[S.p[i]])).join("\n");
+  $("lh").textContent=done<N?"Faltam "+(N-done)+" categorias. Dá pra copiar mesmo assim.":"Tudo votado! É só mandar pro seu amigo.";
+  try{$("ct").value="TGA26:"+btoa(unescape(encodeURIComponent(JSON.stringify({n:nm,p:S.p}))))}catch(e){}
+}
+$("cards").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b)return;
+  const i=+b.dataset.i,j=+b.dataset.j;
+  S.p[i]=S.p[i]===j?null:j;
+  [...b.parentNode.querySelectorAll(".opt")].forEach((x,k)=>x.classList.toggle("on",S.p[i]===k));
+  save();upd();
+});
+$("nm").addEventListener("input",e=>{S.name=e.target.value;save();upd()});
+let armed=false;
+$("rst").addEventListener("click",e=>{
+  if(!armed){armed=true;e.target.textContent="Tem certeza? Clique de novo";setTimeout(()=>{armed=false;e.target.textContent="Limpar palpites"},3000);return}
+  S.p=Array(N).fill(null);save();drawCards();upd();armed=false;e.target.textContent="Limpar palpites";
+});
+document.querySelector(".tabs").addEventListener("click",e=>{
+  const t=e.target.dataset.t;if(!t)return;
+  ["v","l","a"].forEach(k=>$(k).classList.toggle("hide",k!==t));
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  window.scrollTo(0,0);
+});
+document.addEventListener("click",e=>{
+  const id=e.target.dataset&&e.target.dataset.c;if(!id)return;
+  const ta=$(id),b=e.target;ta.select();
+  const done=()=>{const o=b.textContent;b.textContent="Copiado ✓";setTimeout(()=>b.textContent=o,1500)};
+  let ok=false;try{ok=document.execCommand("copy")}catch(x){}
+  if(ok)done();else if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(done,()=>{});
+});
+
+function parse(){
+  players=[];
+  $("codes").value.split(/\n/).forEach(l=>{
+    const m=l.match(/TGA26:([A-Za-z0-9+\/=]+)/);if(!m)return;
+    try{const d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(d&&Array.isArray(d.p)&&d.p.length<=N){while(d.p.length<N)d.p.push(null);players.push(d)}}catch(x){}
+  });
+  drawAp();
+}
+function drawAp(){
+  if(!players.length){$("apv").innerHTML='<p class="hint">Cole os códigos acima pra começar a apuração.</p>';return}
+  const decided=W.filter(x=>x!==null).length;
+  const sc=players.map((p,k)=>({n:p.n,pts:W.reduce((a,w,i)=>a+(w!==null&&p.p[i]===w?1:0),0)})).sort((a,b)=>b.pts-a.pts);
+  let h=`<div class="card"><h3>Placar <small>${decided} de ${N} categorias apuradas</small></h3>`+
+    sc.map((s,k)=>`<div class="score${k===0&&s.pts>0&&s.pts>(sc[1]?sc[1].pts:-1)?" top":""}"><span>${esc(s.n)}</span><b>${s.pts}</b></div>`).join("")+`</div>`;
+  h+=C.map((c,i)=>`<section class="card"><h3>${c.t}</h3><select data-w="${i}"><option value="">Vencedor ainda não saiu</option>`+
+    c.o.map((o,j)=>`<option value="${j}"${W[i]===j?" selected":""}>${esc(o)}</option>`).join("")+`</select>`+
+    players.map(p=>{const pk=p.p[i];const cls=W[i]===null?"":(pk===W[i]?" ok":" no");
+      return `<span class="chip${cls}">${esc(p.n)}: ${pk===null?"sem palpite":esc(c.o[pk])}${cls===" ok"?" ✓":""}</span>`}).join("")+`</section>`).join("");
+  $("apv").innerHTML=h;
+}
+$("apv").addEventListener("change",e=>{
+  const i=e.target.dataset.w;if(i===undefined)return;
+  W[+i]=e.target.value===""?null:+e.target.value;
+  const y=window.scrollY;drawAp();window.scrollTo(0,y);
+});
+$("codes").addEventListener("input",parse);
+drawCards();upd();parse();
+</script>
+</body>
+</html>
